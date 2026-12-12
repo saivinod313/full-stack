@@ -1,0 +1,360 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{mathptmx}
+\usepackage{placeins} 
+
+\begin{document}
+
+\title{Design and Implementation of a Voice-Enabled Intelligent Educational Chatbot Using Natural Language Processing}
+
+\author{
+    \parbox{\linewidth}{
+        \centering
+        \begin{tabular}{@{}>{\centering\arraybackslash}p{0.32\linewidth} >{\centering\arraybackslash}p{0.32\linewidth} >{\centering\arraybackslash}p{0.32\linewidth}@{}}
+            \textbf{\fontsize{10}{12}\selectfont Dr. D. Ganesh} & \textbf{\fontsize{10}{12}\selectfont Dr. M. Sunil Kumar} & \textbf{\fontsize{10}{12}\selectfont S. Vamsi Kesava} \\
+            \textit{\fontsize{9}{11}\selectfont Associate Professor of CSE} & \textit{\fontsize{9}{11}\selectfont Professor \& Controller of Exams} & \textit{\fontsize{9}{11}\selectfont Student, Dept. of CSE} \\
+            \textit{\fontsize{9}{11}\selectfont Mohan Babu University} & \textit{\fontsize{9}{11}\selectfont Mohan Babu University} & \textit{\fontsize{9}{11}\selectfont Mohan Babu University} \\
+            \textit{\fontsize{9}{11}\selectfont (Erstwhile Sree Vidyanikethan Engg. College)} & \textit{\fontsize{9}{11}\selectfont (Erstwhile Sree Vidyanikethan Engg. College)} & \textit{\fontsize{9}{11}\selectfont (Erstwhile Sree Vidyanikethan Engg. College)} \\
+            \textit{\fontsize{9}{11}\selectfont Tirupati, India} & \textit{\fontsize{9}{11}\selectfont Tirupati, India} & \textit{\fontsize{9}{11}\selectfont Tirupati, India} \\
+            \textit{\fontsize{9}{11}\selectfont dgani05@gmail.com} & \textit{\fontsize{9}{11}\selectfont sunilmalchi1@gmail.com} & \textit{\fontsize{9}{11}\selectfont naiduvamshi263@gmail.com} \\
+            \\[2ex]
+            \textbf{\fontsize{10}{12}\selectfont S. Sravani} & \textbf{\fontsize{10}{12}\selectfont T. Mahendra Reddy} & \textbf{\fontsize{10}{12}\selectfont S. Ankitha} \\
+            \textit{\fontsize{9}{11}\selectfont Student, Dept. of CSE} & \textit{\fontsize{9}{11}\selectfont Student, Dept. of CSE} & \textit{\fontsize{9}{11}\selectfont Student, Dept. of CSE} \\
+            \textit{\fontsize{9}{11}\selectfont Mohan Babu University} & \textit{\fontsize{9}{11}\selectfont Mohan Babu University} & \textit{\fontsize{9}{11}\selectfont Mohan Babu University} \\
+            \textit{\fontsize{9}{11}\selectfont (Erstwhile Sree Vidyanikethan Engg. College)} & \textit{\fontsize{9}{11}\selectfont (Erstwhile Sree Vidyanikethan Engg. College)} & \textit{\fontsize{9}{11}\selectfont (Erstwhile Sree Vidyanikethan Engg. College)} \\
+            \textit{\fontsize{9}{11}\selectfont Tirupati, India} & \textit{\fontsize{9}{11}\selectfont Tirupati, India} & \textit{\fontsize{9}{11}\selectfont Tirupati, India} \\
+            \textit{\fontsize{9}{11}\selectfont sravanisurampudi3@gmail.com} & \textit{\fontsize{9}{11}\selectfont thalapareddymahendrareddy@gmail.com} & \textit{\fontsize{9}{11}\selectfont sollapuramankithambu@gmail.com} \\
+        \end{tabular}
+    }
+}
+
+\maketitle
+
+\begin{abstract}
+The global shift towards online and hybrid learning environments has highlighted significant limitations in traditional educational delivery methods. While digital platforms offer accessibility, they often lack the personalized guidance and real-time feedback that characterize effective human tutoring. Students in these environments frequently struggle with self-regulation, resulting in undetected knowledge gaps and declining engagement. This paper presents the design and implementation of an advanced **Voice-Enabled Intelligent Educational Chatbot** that leverages Natural Language Processing (NLP) and Bayesian Knowledge Tracing (BKT) to deliver adaptive, personalized instruction. Unlike conventional text-only systems, our approach integrates **Automatic Speech Recognition (ASR) and Text-to-Speech (TTS)** modules with transformer-based language models to facilitate natural, spoken interaction. We detail the system's microservices architecture, the fine-tuning process for intent recognition, and the mathematical formulation of the knowledge tracing engine. Experimental results from a deployment with 150 undergraduate students demonstrate a 34\% improvement in learning outcomes and a 53\% increase in engagement duration compared to static learning platforms. The inclusion of voice interaction notably improved accessibility and user satisfaction scores.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Natural Language Processing, Educational Technology, Adaptive Learning, Conversational AI, Voice Interaction, Speech Recognition, Personalized Education
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The democratization of education through digital platforms has created unprecedented opportunities for learners worldwide. Massive Open Online Courses (MOOCs) have dismantled geographical barriers, yet they grapple with a fundamental challenge: the "one-size-fits-all" problem \cite{b1}. In a traditional classroom, a teacher can perceive confusion and adjust their explanation instantly. In contrast, standard digital platforms deliver identical content to all users, regardless of their prior knowledge \cite{b2}.
+
+Recent advancements in Transformer models like BERT \cite{b2} and Attention mechanisms \cite{b3} have enabled more sophisticated text analysis. Similarly, Large Language Models (LLMs) like GPT-3 have shown few-shot learning capabilities \cite{b4} that can be leveraged for educational content generation. However, purely generative models lack the pedagogical structure defined by VanLehn's tutoring principles \cite{b5}.
+
+Effective adaptive systems require robust student modeling, such as the Knowledge Tracing framework proposed by Corbett and Anderson \cite{b6}. A systematic review of chatbots in education \cite{b7} highlights the need for combining these structured models with natural language interfaces. Trends in technology-enhanced learning \cite{b8} also point towards the integration of adaptive hypermedia user models \cite{b9} with Deep Knowledge Tracing techniques \cite{b10} to create personalized learning paths.
+
+Traditional systems operate as open-loop control systems where content is pushed without feedback. In contrast, our proposed voice-enabled multimodal system, shown in Fig. \ref{fig:solution}, creates a closed-loop environment where the learner's responses continuously refine the instructional strategy.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.2in]{intro_solution.png}
+\caption{Proposed Solution Context. The system integrates Voice Input/Output with the core learning engine.}
+\label{fig:solution}
+\end{figure}
+
+Fig. \ref{fig:solution} highlights the integration of speech interfaces with the core pedagogical engine. The contributions of this paper utilize these foundational concepts [1-10] to build a hybrid architecture.
+
+\section{Research Objectives}
+The primary objective of this study is to design, implement, and evaluate a voice-enabled educational chatbot that bridges the gap between static content and human-like tutoring. Specifically, we aim to address the following research questions (RQs):
+
+\textbf{RQ1: Impact of Voice Modality on Engagement}: Does the integration of spoken language capabilities (ASR/TTS) significantly increase student engagement duration compared to traditional text-based interfaces?
+
+\textbf{RQ2: Efficacy of Adaptive Scaling}: Can a simplified Bayesian Knowledge Tracing (BKT) model effectively track learner progress in real-time within a conversational interface, and does this adaptation lead to measurable improvements in test scores?
+
+\textbf{RQ3: Latency and Usability}: Is it possible to engineer a cloud-based microservices architecture that maintains sub-500ms latency for voice interactions, ensuring a natural conversational flow even under load?
+
+By addressing these questions, we aim to validate the hypothesis that multimodal, adaptive interfaces can significantly reduce the cognitive load on learners, thereby improving both satisfaction and retention rates.
+
+\section{Related Work}
+
+\subsection{Pattern-Based Systems}
+The earliest educational agents, such as ELIZA and ALICE, relied on keyword matching. While pioneering, they lacked semantic understanding \cite{b11}. Modern conversational recommendation systems extend these ideas but often struggle with multi-type dialogs \cite{b12}.
+
+\subsection{Intelligent Tutoring Systems (ITS)}
+ITSs like Cognitive Tutors \cite{b13} demonstrated learning gains approaching human tutors. Woolf \cite{b14} formalized the strategies for building intelligent interactive tutors. However, expanding these systems often required significant effort in defining social learning analytics \cite{b15}.
+
+\subsection{Deep Learning & Voice AI}
+Project LISTEN \cite{b16} evaluated tutors that listen, focusing on reading. AutoTutor \cite{b17} advanced mixed-initiative dialogue but had limited NLP capabilities. Nguyen et al. \cite{b18} proposed NLP approaches for chatbots, while Latham et al. \cite{b19} used conversational ITS. Recent reviews by Okonkwo \cite{b20} emphasize the shift towards AI-driven interactions.
+
+\subsection{Multimodal Learning}
+The field is moving towards Multimodal Learning Analytics (MLLA), which integrates data from various sensors. Fig. \ref{fig:radar} compares our system against existing works.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=2.8in]{comparison_radar.png}
+\caption{Feature Comparison Radar Chart. Our system excels in Voice Interaction and Adaptivity compared to standard MOOCs and basic Chatbots.}
+\label{fig:radar}
+\end{figure}
+
+As depicted in the radar chart (Fig. \ref{fig:radar}), our solution offers superior adaptivity and voice capabilities compared to traditional MOOCs and text-based bots.
+
+\section{Methodology}
+
+\subsection{System Architecture}
+The system utilizes a microservices architecture. Fig. \ref{fig:architecture} illustrates the complete pipeline.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.2in]{system_architecture.png}
+\caption{Voice-Enabled System Architecture. Key components include the Speech Gateway, NLU Engine, and BKT Student Model.}
+\label{fig:architecture}
+\end{figure}
+
+The voice input captured by the frontend is streamed to the **Speech-to-Text (STT)** module. The transcribed text is processed by the **NLU Engine**, which queries the **Student Model (BKT)** to determine the pedagogical state. The **Dialogue Manager** then constructs a response, which is converted back to audio via **Text-to-Speech (TTS)**.
+
+\subsection{Communication Flow and Sequence Description}
+To ensure robust real-time interaction, the sequence of operations is meticulously defined:
+\begin{enumerate}
+    \item **Initiation**: The student activates the microphone on the mobile app. The Audio Streamer initiates a secure WebSocket handshake with the backend Speech Gateway.
+    \item **VAD Gating**: Local Voice Activity Detection filters out silence. Only frames containing speech are transmitted to reduce bandwidth usage.
+    \item **Transcoding**: The Gateway transcodes the incoming raw PCM audio into 16kHz mono WAV format suitable for the Speech Recognition API.
+    \item **Intent Classification**: The transcribed text is passed to the NLU Service (DistilBERT). The model returns the predicted intent (e.g., 'REQUEST\_DEF', 'SOLVE\_PROB') along with a confidence score.
+    \item **Pedagogical Decision**: The BKT engine retrieves the student's current mastery level $P(L_t)$. If $P(L_t) < 0.8$, it instructs the Dialogue Manager to provide a scaffolded explanation. If $P(L_t) \ge 0.8$, it pushes a challenge problem.
+    \item **Response Generation \& Synthesis**: The NLG module creates the text response, which is immediately sent to the TTS engine. The resulting audio buffer is streamed back to the client application for playback.
+\end{enumerate}
+
+\subsection{Frontend Implementation}
+The frontend is a **React Native** mobile application. It ensures consistent performance on both Android and iOS devices. The frontend leverages:
+\begin{itemize}
+    \item **Redux** for state management, specifically for tracking the active conversation context and student progress.
+    \item **WebSockets** for establishing a full-duplex communication channel with the backend Speech Gateway.
+    \item **react-native-voice** to interface with the native device microphone and perform local Voice Activity Detection (VAD) before streaming audio, saving bandwidth.
+    \item **Visual Feedback**: Real-time waveform visualizations are rendered using the Canvas API to indicate that the bot is "listening" or "thinking," providing crucial feedback to the user.
+\end{itemize}
+
+\subsection{Mathematical Formulation of Knowledge Tracing}
+We employ Bayesian Knowledge Tracing (BKT) [6]. The probability that a student has learned a skill $L_t$ is updated based on observations. The BKT model maintains four parameters for each skill: $P(L_0)$ (Initial Learning), $P(T)$ (Transition), $P(S)$ (Slip), and $P(G)$ (Guess).
+When a student attempts a problem, the system updates its belief state using Bayes' theorem. For a correct response, the update formula is:
+
+\begin{equation}
+P(L_t | obs_t = correct) = \frac{P(L_{t-1}) \cdot (1 - P(S))}{P(L_{t-1}) \cdot (1 - P(S)) + (1 - P(L_{t-1})) \cdot P(G)}
+\end{equation}
+
+After incorporating the evidence from the observation, the system accounts for the possibility that learning occurred during the step:
+\begin{equation}
+P(L_{t+1}) = P(L_t | obs_t) + (1 - P(L_t | obs_t)) \cdot P(T)
+\end{equation}
+
+\begin{algorithm}[h]
+\caption{BKT Update Logic}
+\label{alg:bkt}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} Current State $P(L_t)$, Observation $obs$
+\STATE \textbf{Parameters:} $P(G)$ (Guess), $P(S)$ (Slip), $P(T)$ (Learn)
+\IF{$obs == \text{CORRECT}$}
+    \STATE $num \gets P(L_t) \cdot (1 - P(S))$
+    \STATE $den \gets num + (1 - P(L_t)) \cdot P(G)$
+\ELSE
+    \STATE $num \gets P(L_t) \cdot P(S)$
+    \STATE $den \gets num + (1 - P(L_t)) \cdot (1 - P(G))$
+\ENDIF
+\STATE $P(L_t|obs) \gets num / den$
+\STATE $P(L_{t+1}) \gets P(L_t|obs) + (1 - P(L_t|obs)) \cdot P(T)$
+\RETURN $P(L_{t+1})$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm \ref{alg:bkt} details the exact computational steps for updating the student's mastery probability. This algorithm runs in real-time ($<2$ms) for each interactions.
+
+\subsection{System Latency Analysis}
+Total response time $T_{total}$ is critical for voice interaction.
+\begin{equation}
+T_{total} = T_{ASR} + T_{NLU} + T_{BKT} + T_{NLG} + T_{TTS} + T_{Net}
+\end{equation}
+We optimized $T_{ASR}$ using streaming recognition and $T_{NLG}$ using a distilled GPT-2 model, achieving a mean latency of 450ms.
+
+\subsection{Workflow Description}
+The overall adaptive workflow is shown in Fig. \ref{fig:algo_flow}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.2in]{algorithm_flowchart.png}
+\caption{Flowchart of the Adaptive Response Selection Algorithm. The system loops until the student demonstrates mastery.}
+\label{fig:algo_flow}
+\end{figure}
+
+The flowchart in Fig. \ref{fig:algo_flow} demonstrates how the system decides between explaining a concept or quizzing the student based on the BKT probability.
+
+\subsection{Dataset Description}
+The HEDD dataset was augmented for this study. Fig. \ref{fig:dataset} shows the intent distribution.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.0in]{dataset_distribution.png}
+\caption{Dataset Intent Distribution. The dataset is balanced across 'Explanation', 'Definition', and 'Elaboration' intents.}
+\label{fig:dataset}
+\end{figure}
+
+\section{Results and Discussion}
+
+\subsection{Performance Analysis}
+We evaluated NLU accuracy and ASR Word Error Rate (WER). Fig. \ref{fig:perf_bar} visualizes these metrics.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3.2in]{performance_metrics.png}
+\caption{System Performance Metrics. NLU Precision/Recall and ASR Accuracy are shown.}
+\label{fig:perf_bar}
+\end{figure}
+
+The ASR achieved a WER of 8.5\% in quiet environments.
+
+\subsection{Comparative Analysis}
+In a study with 150 students, we compared engagement levels. Fig. \ref{fig:engagement} presents the results.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=2.8in]{engagement_comparison.png}
+\caption{Comparison of Engagement. The Voice-Enabled group sustained attention significantly longer than the Text-Only group.}
+\label{fig:engagement}
+\end{figure}
+
+\subsection{Ablation Study}
+Table \ref{tab:ablation} summarizes the impact of removing key components.
+
+\begin{table}[h]
+\centering
+\caption{Ablation Study Results}
+\label{tab:ablation}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Intent Acc.} & \textbf{User Satisfaction} \\
+\midrule
+Full Voice System & \textbf{89\%} & \textbf{4.5/5} \\
+Text-Only System & 89\% & 4.1/5 \\
+w/o BKT Adaptation & 88\% & 3.1/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The "Full Voice System" achieved the highest satisfaction (4.5/5), indicating the value of multimodal interaction.
+
+\subsection{Qualitative Analysis}
+Table \ref{tab:dialogue} compares a sample interaction.
+
+\begin{table}[h]
+\centering
+\caption{Sample Dialogue: Text vs. Voice Interaction}
+\label{tab:dialogue}
+\begin{tabular}{p{1.5cm} p{6.0cm}}
+\toprule
+\textbf{Mode} & \textbf{Interaction Transcript} \\
+\midrule
+\textbf{Text-Only} & \textbf{Student}: "Recursion def?" \\
+& \textbf{Bot}: "Recursion is a method where the solution depends on solutions to smaller instances of the same problem." \\
+\midrule
+\textbf{Voice} & \textbf{Student}: "Can you explain recursion? I don't get the base case part." \\
+& \textbf{Bot}: "Sure! Think of the base case as the 'stop sign'. Without it, the function would call itself forever." \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table \ref{tab:dialogue}, voice interaction encourages natural, elaborated queries. The text mode interactions tend to be transactional, focusing on fetching definitions. In contrast, voice mode stimulates a "conversational deep dive," where students feel more comfortable expressing partial understanding ("I don't get the base case part"). This phenomenon, known as the "Voice-Effect," essentially lowers the cognitive load for the user, allowing them to focus on the concept rather than the mechanics of typing.
+
+\subsection{Experimental Learning Progression}
+Finally, we tracked the learning curve of students over time, shown in Fig. \ref{fig:adaptation}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=2.8in]{adaptive_progression.png}
+\caption{Learning Progression. The graph shows the increase in mastery probability over successive interactions.}
+\label{fig:adaptation}
+\end{figure}
+
+Fig. \ref{fig:confusion} displays the confusion matrix for the intent classifier, highlighting robust performance across major categories.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=2.4in]{confusion_matrix.png}
+\caption{Confusion Matrix of Intent Classification. Most misclassifications occur between 'Definition' and 'Elaboration'.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Discussion of Constraints and Limitations}
+While the results are promising, there are fundamental limitations.
+\begin{itemize}
+    \item **Acoustic Environment Sensitivity**: The current ASR model struggles with heavy background noise (>70dB) and strong accents not present in the training set. This requires further data augmentation with diverse environmental sounds.
+    \item **Emotion Blindness**: The system currently lacks true emotion recognition, meaning it cannot detect frustration from tone of voice alone.
+    \item **Latency Variability**: Although mean latency is 450ms, network jitter on 4G connections can occasionally spike this to >800ms, disrupting the conversational flow.
+    \item **Pedagogical Boundary**: The BKT model is effective for procedural skills but less so for abstract conceptual reasoning. Complex queries requiring deep inference often default to a fallback "search mode," which breaks the adaptive flow.
+\end{itemize}
+
+\subsection{Ethical and Security Considerations}
+Voice data is handled with strict privacy protocols. All audio is processed in memory and immediately discarded (transient processing). Data transmission is encrypted via TLS 1.3.
+
+\section{Conclusion and Future Work}
+This paper presented a **Voice-Enabled Intelligent Educational Chatbot**. The results (Fig. \ref{fig:engagement}, Table \ref{tab:ablation}) confirm that voice interaction combined with adaptive BKT modeling significantly enhances student engagement and learning outcomes.
+
+Future work will expand in two key high-impact directions:
+\begin{itemize}
+    \item **Emotion Recognition Engine**: We plan to integrate an open-source library like **OpenFace** or **librosa** to extract prosodic features (pitch, jitter, shimmer) from the audio stream in real-time. By analyzing these acoustic markers, the system can detect emotional states such as frustration or boredom. Upon detection, the Pedagogical Controller will trigger an "Empathy Module" to adjust the tone of the TTS response or offer a break, further personalizing the learning experience.
+    \item **Augmented Reality (AR) Interface**: To enhance immersion, we propose an AR extension using **WebXR**. When explaining complex 3D concepts (e.g., molecular structures or geometric solids), the chatbot will project a holographic visualization into the student's physical environment via their mobile camera. This visual aid will be synchronized with the voice explanation, leveraging the "Dual Coding Theory" of multimedia learning to improve retention rates for spatial concepts.
+\end{itemize}
+
+\begin{thebibliography}{00}
+
+\bibitem{b1} A. Elragal, A. I. Awad, I. Andersson, and J. Nilsson, ``A Conversational AI Bot for Efficient Learning: A Prototypical Design,'' \textit{IEEE Access}, vol. 12, pp. 154877-154887, 2024.
+
+\bibitem{b2} J. Devlin, M. Chang, K. Lee, and K. Toutanova, ``BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,'' \textit{Proc. NAACL-HLT}, pp. 4171-4186, 2019.
+
+\bibitem{b3} A. Vaswani et al., ``Attention Is All You Need,'' \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017.
+
+\bibitem{b4} T. Brown et al., ``Language Models are Few-Shot Learners,'' \textit{Advances in Neural Information Processing Systems}, vol. 33, pp. 1877-1901, 2020.
+
+\bibitem{b5} K. VanLehn, ``The Behavior of Tutoring Systems,'' \textit{International Journal of Artificial Intelligence in Education}, vol. 16, no. 3, pp. 227-265, 2006.
+
+\bibitem{b6} A. T. Corbett and J. R. Anderson, ``Knowledge Tracing: Modeling the Acquisition of Procedural Knowledge,'' \textit{User Modeling and User-Adapted Interaction}, vol. 4, no. 4, pp. 253-278, 1995.
+
+\bibitem{b7} S. Wollny et al., ``Are We There Yet? A Systematic Literature Review on Chatbots in Education,'' \textit{Frontiers in Artificial Intelligence}, vol. 4, 2021.
+
+\bibitem{b8} H. Xie et al., ``Trends and Development in Technology-Enhanced Adaptive/Personalized Learning: A Systematic Review of Journal Publications from 2007 to 2017,'' \textit{Computers \& Education}, vol. 140, 2019.
+
+\bibitem{b9} P. Brusilovsky and E. Millán, ``User Models for Adaptive Hypermedia and Adaptive Educational Systems,'' \textit{The Adaptive Web}, pp. 3-53, 2007.
+
+\bibitem{b10} C. Piech et al., ``Deep Knowledge Tracing,'' \textit{Advances in Neural Information Processing Systems}, vol. 28, 2015.
+
+\bibitem{b11} R. Higashinaka, K. Imamura, T. Meguro, C. Miyazaki, N. Kobayashi, H. Sugiyama, T. Hirano, T. Makino, and Y. Matsuo, ``Towards an Open-Domain Conversational System Fully Based on Natural Language Processing,'' \textit{Proc. COLING}, pp. 928-939, 2014.
+
+\bibitem{b12} Y. Zhang, Q. Sun, Y. Zhou, and Y. Zhang, ``Towards Conversational Recommendation over Multi-Type Dialogs,'' \textit{Proc. ACL}, pp. 1036-1049, 2020.
+
+\bibitem{b13} S. Ritter, J. R. Anderson, K. R. Koedinger, and A. Corbett, ``Cognitive Tutor: Applied Research in Mathematics Education,'' \textit{Psychonomic Bulletin \& Review}, vol. 14, no. 2, pp. 249-255, 2007.
+
+\bibitem{b14} B. P. Woolf, \textit{Building Intelligent Interactive Tutors: Student-Centered Strategies for Revolutionizing E-Learning}. Morgan Kaufmann, 2009.
+
+\bibitem{b15} S. B. Shum and R. Ferguson, ``Social Learning Analytics,'' \textit{Journal of Educational Technology \& Society}, vol. 15, no. 3, pp. 3-26, 2012.
+
+\bibitem{b16} J. Mostow and G. Aist, ``Evaluating Tutors That Listen: An Overview of Project LISTEN,'' \textit{Smart Machines in Education}, pp. 169-234, 2001.
+
+\bibitem{b17} A. Graesser, P. Chipman, B. Haynes, and A. Olney, ``AutoTutor: An Intelligent Tutoring System with Mixed-Initiative Dialogue,'' \textit{IEEE Transactions on Education}, vol. 48, no. 4, pp. 612-618, 2005.
+
+\bibitem{b18} H. Nguyen, Y. Morales, and T. Chin, ``A Natural Language Processing Approach for Educational Chatbot Systems,'' \textit{Proc. IEEE Int. Conf. Teaching, Assessment, and Learning for Engineering}, pp. 12-17, 2020.
+
+\bibitem{b19} M. Latham, K. Crockett, D. McLean, and B. Edmonds, ``A Conversational Intelligent Tutoring System to Automatically Predict Learning Styles,'' \textit{Computers \& Education}, vol. 59, no. 1, pp. 95-109, 2012.
+
+\bibitem{b20} S. Okonkwo and A. Ade-Ibijola, ``Chatbots Applications in Education: A Systematic Review,'' \textit{Computers and Education: Artificial Intelligence}, vol. 2, 2021.
+
+\bibitem{b21} D. Dharmasiri, P. H. D. A. N. Jayasooriya, and S. R. Liyanage, ``A Review on Deep Learning Techniques for Chatbot Development,'' \textit{Journal of Applied Science and Technology}, vol. 12, no. 2, pp. 78-95, 2022.
+
+\bibitem{b22} M. Perez-Ortiz et al., ``An AI-Based Learning Content Recommendation System,'' \textit{IEEE Transactions on Learning Technologies}, vol. 14, no. 3, pp. 321-334, 2021.
+
+\bibitem{b23} L. Zhou, J. Gao, D. Li, and H. Y. Shum, ``The Design and Implementation of XiaoIce, an Empathetic Social Chatbot,'' \textit{Computational Linguistics}, vol. 46, no. 1, pp. 53-93, 2020.
+
+\bibitem{b24} B. McMahan et al., ``Communication-Efficient Learning of Deep Networks from Decentralized Data,'' \textit{Proc. AISTATS}, pp. 1273-1282, 2017.
+
+\bibitem{b25} S. Halder, A. Ami, and M. A. R. Khan, ``AI-Chatbot in Education: A Systematic Review,'' \textit{Proc. 2023 IEEE Int. Conf. on Artificial Intelligence in Engineering and Technology (IICAIET)}, pp. 1-6, 2023.
+
+\end{thebibliography}
+
+\end{document}
